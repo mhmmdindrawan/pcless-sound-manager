@@ -61,14 +61,21 @@ def measure(path, trim=False):
     text = _run(["-i", path, "-vn", "-af", chain, "-f", "null", "-"])
     mean = re.search(r"mean_volume: (-?[\d.]+) dB", text)
     peak = re.search(r"max_volume: (-?[\d.]+) dB", text)
-    stream = re.search(r"Audio: .*?(\d+) Hz, (\w+)", text)    # the first one is the input
-    times = re.findall(r"time=(\d+):(\d+):([\d.]+)", text)
+    stream = re.search(r"Audio: .*?(\d+) Hz, ([^,\n]+)", text)    # first = the input
+    samples = re.findall(r"n_samples: (\d+)", text)     # last = the real run
     if not mean or not peak or not stream:
         raise AudioError("Tidak ada suara di file ini.")
-    h, m, s = times[-1] if times else (0, 0, 0)
-    return Info(float(mean.group(1)), float(peak.group(1)),
-                int(h) * 3600 + int(m) * 60 + float(s),
-                int(stream.group(1)), 1 if stream.group(2) == "mono" else 2)
+    rate = int(stream.group(1))
+    layout = stream.group(2).split(" (")[0].strip()     # "mono", "stereo" or "1 channels"
+    channels = {"mono": 1, "1 channels": 1, "stereo": 2, "2 channels": 2}.get(layout)
+    if channels is None:                                # surround: count is not in the text
+        channels, seconds = 2, 0.0
+        length = re.search(r"Duration: (\d+):(\d+):([\d.]+)", text)
+        if length:
+            seconds = int(length.group(1)) * 3600 + int(length.group(2)) * 60 + float(length.group(3))
+    else:
+        seconds = int(samples[-1]) / (rate * channels)
+    return Info(float(mean.group(1)), float(peak.group(1)), seconds, rate, channels)
 
 
 def gain_for(mean, peak):

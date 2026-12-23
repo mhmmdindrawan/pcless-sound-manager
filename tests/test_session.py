@@ -155,7 +155,7 @@ class SessionTest(Temp):
                 s.edit(self.item(s, 1), n, "x")
         self.fill("x.wav", "y.wav")
         s = self.open()
-        x, y = [i for i in s.items if i.number is None]
+        x = next(i for i in s.items if i.name == "x")
         with self.assertRaises(SessionError):
             s.edit(x, None, "Y")
 

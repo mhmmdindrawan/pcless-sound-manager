@@ -1,4 +1,5 @@
 """Real window + mock board + a folder acting as the card."""
+import gc
 import os
 import sys
 import threading
@@ -41,6 +42,8 @@ class GuiTest(Temp):
             self.app.close()
         except tk.TclError:
             pass     # already closed by the test
+        self.app = self.root = None
+        gc.collect()     # Tk objects must be freed on this thread, not in a later worker
 
     def wait(self, condition, timeout=30):
         end = time.monotonic() + timeout
