@@ -20,6 +20,13 @@ class NameTest(unittest.TestCase):
         self.assertEqual(card.clean('  Tarif: 5.000/jam?  '), "Tarif 5.000jam")
         self.assertEqual(card.clean("..."), "")
 
+    def test_long_sentences_are_kept(self):
+        # the real card has names of up to 121 characters
+        text = "Selamat datang silakan tekan tombol hijau untuk tiket parkir anda atau gunakan " \
+               "kartu identitas anda untuk masuk"
+        self.assertEqual(card.clean(text), text)
+        self.assertEqual(len(card.clean("a" * 300)), card.MAX_NAME)
+
 
 class DetectTest(Temp):
     def test_number_and_sentence(self):

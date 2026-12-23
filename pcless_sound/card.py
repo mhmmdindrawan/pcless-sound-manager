@@ -15,7 +15,7 @@ import time
 
 AUDIO_EXT = (".mp3", ".wav", ".wma", ".ad4", ".ogg")
 MAX_TRACK = 65535
-MAX_NAME = 60
+MAX_NAME = 200     # FAT allows 255 for the whole file name
 
 # folder "" = card root; names = the sentence is part of the file name
 Style = collections.namedtuple("Style", "folder width separator names")
