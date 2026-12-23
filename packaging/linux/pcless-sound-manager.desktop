@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=PCLess Sound Manager
+Comment=Prepare sound tracks for PCLess boards on a microSD card
+Exec=pcless-sound-manager
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;Utility;

@@ -1,0 +1,4 @@
+# Used on Linux: must keep LF even in a Windows checkout
+*.sh text eol=lf
+*.desktop text eol=lf
+pcless_sound/__init__.py text eol=lf
